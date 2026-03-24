@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProfitTracker – Track Your Profits, Grow Your Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" crossorigin="anonymous">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2B3BFF; --blue-bg: #EEF0FF; --dark: #111111;
+      --white: #ffffff; --text: #222222; --muted: #666666;
+      --card-bg: #F4F5FF; --radius: 18px; --font: 'Manrope', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 60px; position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid #f0f0f0; }
+    .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); }
+    .nav-logo span { font-weight: 400; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn-login { background: var(--dark); color: var(--white); border: none; padding: 12px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: var(--font); }
+    .hamburger { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--dark); }
+    .mobile-menu { display: none; flex-direction: column; background: var(--white); padding: 20px 30px; gap: 16px; border-bottom: 1px solid #eee; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 1rem; }
+    .btn-login-mobile { background: var(--dark); color: var(--white) !important; padding: 10px 20px; border-radius: 50px; text-align: center; }
+
+    /* HERO */
+    .hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 60px 0; min-height: 90vh; overflow: hidden; gap: 0; text-align: center; }
+    .hero-glow { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, rgba(100,120,255,0.18) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+    .hero-content h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; color: var(--dark); margin-bottom: 24px; }
+    .hero-content p { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--dark); color: var(--white); padding: 16px 32px; border-radius: 50px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: #333; transform: translateY(-2px); }
+    .hero-phone { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; width: 100%; margin-top: 40px; }
+    .hero-phone img { width: 380px; max-width: 100%; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.25)); }
+    .phone-mockup { width: 220px; height: 440px; background: #1a1a1a; border-radius: 40px; padding: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.25); }
+    .phone-mockup::before { content: ''; display: block; width: 60px; height: 10px; background: #333; border-radius: 10px; margin: 0 auto 10px; }
+    .phone-screen { background: var(--white); border-radius: 28px; height: calc(100% - 20px); display: flex; align-items: center; justify-content: center; }
+    .phone-logo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .p-letter { font-size: 5rem; font-weight: 800; color: var(--dark); line-height: 1; font-family: Georgia, serif; }
+    .phone-logo-text { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; font-weight: 600; color: var(--dark); line-height: 1.3; }
+    .phone-logo-text small { font-size: 0.6rem; color: var(--muted); font-weight: 400; }
+    .phone-logo-text .tagline { font-size: 0.5rem; color: #aaa; }
+
+    /* BADGE */
+    .section-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-bg); color: var(--blue); font-size: 0.85rem; font-weight: 600; padding: 8px 18px; border-radius: 50px; margin-bottom: 20px; }
+
+    /* FEATURES */
+    .features { padding: 100px 60px; text-align: center; }
+    .features h2 { font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 50px; line-height: 1.2; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+    .feature-card { background: var(--card-bg); border-radius: var(--radius); padding: 36px 32px; text-align: left; transition: transform 0.2s, box-shadow 0.2s; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(43,59,255,0.1); }
+    .feature-icon { width: 54px; height: 54px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; margin-bottom: 20px; }
+    .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
+    /* PENNY */
+    .penny-section { display: flex; flex-direction: row; align-items: center; justify-content: center; padding: 80px 60px; gap: 40px; background: #fafbff; }
+    .penny-content { max-width: 480px; }
+    .penny-content h2 { font-size: 2.4rem; font-weight: 800; line-height: 1.2; color: var(--dark); margin-bottom: 16px; }
+    .blue { color: var(--blue); }
+    .penny-content > p { color: var(--muted); font-size: 0.97rem; line-height: 1.7; margin-bottom: 28px; }
+    .penny-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .penny-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: var(--text); line-height: 1.5; }
+    .penny-list li i { color: var(--blue); margin-top: 2px; font-size: 1rem; flex-shrink: 0; }
+    .penny-robot { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .penny-robot::before { content: ''; position: absolute; width: 380px; height: 380px; background: radial-gradient(circle, rgba(150,170,255,0.30) 0%, rgba(180,190,255,0.12) 50%, transparent 70%); border-radius: 50%; z-index: 0; }
+    .penny-robot img { width: 320px; max-width: 100%; filter: drop-shadow(0 10px 40px rgba(43,59,255,0.15)); position: relative; z-index: 1; }
+    .robot-glow { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(100,120,255,0.15) 0%, transparent 70%); }
+    .robot-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 1; }
+    .robot-head { width: 110px; height: 100px; background: linear-gradient(145deg, #e8eaef, #c8cbd8); border-radius: 20px; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .robot-visor { width: 80px; height: 60px; background: #0d0d1a; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .robot-eyes { display: flex; gap: 14px; }
+    .eye { width: 14px; height: 18px; background: #4FC3F7; border-radius: 4px; box-shadow: 0 0 8px #4FC3F7; animation: blink 3s infinite; }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    .robot-mouth { width: 30px; height: 6px; background: #4FC3F7; border-radius: 3px; box-shadow: 0 0 6px #4FC3F7; }
+    .robot-ears { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; }
+    .ear { position: absolute; width: 14px; height: 22px; background: linear-gradient(145deg, #d0d3de, #b0b3c0); border-radius: 6px; }
+    .ear.left { left: -10px; } .ear.right { right: -10px; }
+    .robot-torso { width: 90px; height: 70px; background: linear-gradient(145deg, #e8eaef, #c8cbd8); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    .robot-chest-dot { width: 18px; height: 18px; background: var(--blue); border-radius: 50%; box-shadow: 0 0 10px var(--blue); }
+    .robot-arms { display: flex; gap: 100px; margin-top: -30px; }
+    .arm { width: 22px; height: 50px; background: linear-gradient(145deg, #e0e2ea, #c0c3d0); border-radius: 10px; }
+    .chat-bubble { position: absolute; top: 0; right: 10px; background: var(--white); border-radius: 16px 16px 16px 4px; padding: 12px 18px; display: flex; gap: 6px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 2; }
+    .chat-bubble span { width: 8px; height: 8px; background: #aaa; border-radius: 50%; animation: dot 1.4s infinite; }
+    .chat-bubble span:nth-child(2) { animation-delay: 0.2s; } .chat-bubble span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot { 0%, 60%, 100% { transform: translateY(0); background: #aaa; } 30% { transform: translateY(-4px); background: var(--blue); } }
+
+    /* HOW IT WORKS */
+    .how-it-works { display: flex; flex-direction: column; align-items: center; padding: 100px 60px; gap: 60px; }
+    .hiw-title { text-align: center; }
+    .hiw-title h2 { font-size: 2.2rem; font-weight: 800; color: var(--dark); margin-top: 12px; line-height: 1.2; }
+    .hiw-body { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 60px; }
+    .phone-mockup.dark { background: #1a1a2e; width: 240px; height: 480px; flex-shrink: 0; }
+    .phone-screen-dark { background: #1a1a2e; border-radius: 26px; height: calc(100% - 20px); overflow: hidden; padding: 16px 12px; }
+    .app-ui { font-size: 0.7rem; color: #ddd; }
+    .app-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .app-greeting { font-weight: 700; font-size: 0.75rem; } .app-sub { font-weight: 600; font-size: 0.7rem; } .app-date { font-size: 0.6rem; color: #888; margin-top: 2px; }
+    .app-avatar { width: 28px; height: 28px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; }
+    .app-stats { display: flex; gap: 8px; margin-bottom: 12px; }
+    .stat-box { flex: 1; background: #252540; border-radius: 10px; padding: 8px; }
+    .stat-label { font-size: 0.55rem; color: #888; margin-bottom: 4px; } .stat-value { font-weight: 700; font-size: 0.75rem; }
+    .green { color: #4CAF50; } .blue-text { color: #4F9FFF; }
+    .app-top { font-size: 0.55rem; color: #888; margin-bottom: 8px; letter-spacing: 1px; }
+    .top-item { display: flex; gap: 8px; align-items: center; background: #252540; border-radius: 10px; padding: 8px; margin-bottom: 10px; }
+    .top-img { width: 32px; height: 32px; background: linear-gradient(135deg, #1a1a3e, #3a3a6e); border-radius: 8px; flex-shrink: 0; }
+    .top-name { font-weight: 700; font-size: 0.7rem; } .top-profit { font-size: 0.6rem; } .top-stock { font-size: 0.55rem; color: #888; }
+    .app-recent { font-size: 0.55rem; color: #888; margin-bottom: 8px; letter-spacing: 1px; }
+    .activity-item { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #252540; font-size: 0.65rem; }
+    .app-mockup-img { width: 380px; max-width: 100%; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.35)); flex-shrink: 0; }
+    .hiw-right { flex: 1; }
+    .hiw-right h2 { font-size: 2.2rem; font-weight: 800; color: var(--dark); margin-bottom: 36px; line-height: 1.2; }
+    .steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-icon { width: 48px; height: 48px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; flex-shrink: 0; }
+    .step-content h4 { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .step-content p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .step-line { width: 2px; height: 30px; background: #dde; margin-left: 23px; }
+
+    /* PRICING */
+    .pricing { position: relative; padding: 100px 60px; text-align: center; overflow: hidden; }
+    .pricing-glow { position: absolute; width: 700px; height: 400px; background: radial-gradient(ellipse, rgba(100,120,255,0.12) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .pricing h2 { font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 50px; }
+    .pricing-cards { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .pricing-card { background: var(--blue-bg); border-radius: 22px; padding: 44px 36px; width: 300px; text-align: left; transition: transform 0.2s, box-shadow 0.2s; }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(43,59,255,0.15); }
+    .pricing-card h3 { font-size: 1.4rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+    .pricing-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 24px; }
+    .price { font-size: 2rem; font-weight: 800; color: var(--blue); margin-bottom: 28px; }
+    .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .btn-dark { background: var(--dark); color: var(--white); border: none; padding: 14px 32px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: var(--font); width: 100%; transition: background 0.2s; }
+    .btn-dark:hover { background: #333; }
+
+    /* REVIEWS */
+    .reviews { padding: 100px 60px; text-align: center; overflow: hidden; }
+    .reviews h2 { font-size: 2.4rem; font-weight: 800; color: var(--dark); margin-bottom: 50px; line-height: 1.3; }
+    .reviews-track-wrapper { overflow: hidden; padding-bottom: 10px; position: relative; }
+    .reviews-track-wrapper::before,
+    .reviews-track-wrapper::after { content: ''; position: absolute; top: 0; width: 80px; height: 100%; z-index: 2; pointer-events: none; }
+    .reviews-track-wrapper::before { left: 0; background: linear-gradient(to right, var(--white), transparent); }
+    .reviews-track-wrapper::after { right: 0; background: linear-gradient(to left, var(--white), transparent); }
+    .reviews-track { display: flex; gap: 24px; width: max-content; padding: 10px 0; animation: scrollReviews 28s linear infinite; }
+    .reviews-track:hover { animation-play-state: paused; }
+    @keyframes scrollReviews { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .review-card { background: var(--white); border-radius: 20px; padding: 32px 28px; width: 300px; text-align: left; box-shadow: 0 4px 24px rgba(0,0,0,0.07); border: 1px solid #f0f0f0; transition: transform 0.2s; }
+    .review-card:hover { transform: translateY(-4px); }
+    .reviewer { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+    .av1 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .av2 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .av3 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .av4 { background: linear-gradient(135deg, #fa709a, #fee140); }
+    .reviewer span { font-weight: 700; font-size: 1rem; color: var(--dark); }
+    .review-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .stars { font-size: 1.1rem; color: #ccc; } .blue-stars { color: var(--blue); }
+
+    /* DOWNLOAD CTA */
+    .download-cta { padding: 100px 60px; text-align: center; }
+    .download-cta h2 { font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 14px; }
+    .download-cta p { color: var(--muted); font-size: 1rem; margin-bottom: 40px; }
+    .store-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .store-btn { display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 14px; text-decoration: none; min-width: 200px; transition: transform 0.2s, box-shadow 0.2s; }
+    .store-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+    .store-btn.dark { background: var(--dark); color: var(--white); }
+    .store-btn.blue-btn { background: var(--blue); color: var(--white); }
+    .store-btn i { font-size: 1.8rem; }
+    .store-btn small { font-size: 0.7rem; display: block; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+    .store-btn strong { font-size: 1.1rem; font-weight: 700; }
+
+    /* FOOTER */
+    .footer { background: var(--dark); color: #888; text-align: center; padding: 24px; font-size: 0.85rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      /* NAVBAR */
+      .navbar { padding: 18px 24px; }
+      .nav-links, .btn-login { display: none; }
+      .hamburger { display: block; }
+
+      /* MOBILE MENU */
+      .mobile-menu { padding: 24px; gap: 4px; }
+      .mobile-menu a { padding: 12px 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; color: var(--dark); transition: background 0.15s; }
+      .mobile-menu a:hover { background: var(--blue-bg); color: var(--blue); }
+      .btn-login-mobile { background: var(--dark) !important; color: var(--white) !important; text-align: center; padding: 14px 20px; border-radius: 50px; margin-top: 8px; font-weight: 700; letter-spacing: 0.3px; }
+
+      /* HERO */
+      .hero { padding: 64px 28px 0; min-height: auto; gap: 36px; }
+      .hero-content h1 { font-size: 2.4rem; letter-spacing: -0.5px; }
+      .hero-content p { font-size: 1rem; margin: 0 auto 32px; max-width: 340px; }
+      .btn-primary { padding: 15px 30px; font-size: 0.97rem; }
+      .hero-phone { margin-top: 32px; }
+      .hero-phone img { width: 300px; }
+
+      /* FEATURES */
+      .features { padding: 80px 28px; }
+      .features h2 { font-size: 2rem; margin-bottom: 36px; }
+      .features-grid { grid-template-columns: 1fr; gap: 16px; }
+      .feature-card { padding: 30px 26px; display: flex; flex-direction: column; }
+      .feature-icon { width: 50px; height: 50px; font-size: 1.1rem; margin-bottom: 16px; }
+      .feature-card h3 { font-size: 1.15rem; }
+
+      /* PENNY */
+      .penny-section { flex-direction: column-reverse; padding: 80px 28px; gap: 8px; text-align: center; }
+      .penny-content { max-width: 100%; }
+      .penny-content h2 { font-size: 2rem; margin-bottom: 14px; }
+      .penny-content > p { font-size: 0.95rem; margin-bottom: 24px; }
+      .penny-list { gap: 14px; margin-bottom: 28px; }
+      .penny-list li { text-align: left; background: var(--white); padding: 14px 16px; border-radius: 14px; box-shadow: 0 2px 12px rgba(43,59,255,0.07); }
+      .penny-robot { margin-bottom: 0; }
+      .penny-robot::before { width: 280px; height: 280px; }
+      .penny-robot img { width: 240px; }
+
+      /* HOW IT WORKS */
+      .how-it-works { padding: 80px 28px; gap: 48px; }
+      .hiw-title h2 { font-size: 2rem; }
+      .hiw-body { flex-direction: column; gap: 48px; align-items: center; }
+      .app-mockup-img { width: 270px; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.22)); }
+      .hiw-right { width: 100%; }
+      .step { gap: 16px; }
+      .step-icon { width: 46px; height: 46px; font-size: 1rem; flex-shrink: 0; }
+      .step-content h4 { font-size: 1.05rem; }
+      .step-content p { font-size: 0.92rem; }
+      .step-line { margin-left: 22px; height: 24px; }
+
+      /* PRICING */
+      .pricing { padding: 80px 28px; }
+      .pricing h2 { font-size: 2rem; margin-bottom: 36px; }
+      .pricing-cards { flex-direction: column; align-items: center; gap: 20px; }
+      .pricing-card { width: 100%; max-width: 380px; padding: 36px 28px; }
+      .pricing-card h3 { font-size: 1.3rem; }
+      .price { font-size: 1.8rem; }
+
+      /* REVIEWS */
+      .reviews { padding: 80px 28px; }
+      .reviews h2 { font-size: 2rem; margin-bottom: 36px; }
+      .reviews-track-wrapper { margin: 0 -28px; padding: 0 28px 16px; }
+      .review-card { width: 280px; padding: 26px 22px; }
+
+      /* DOWNLOAD CTA */
+      .download-cta { padding: 80px 28px; }
+      .download-cta h2 { font-size: 2rem; margin-bottom: 12px; }
+      .download-cta p { font-size: 0.97rem; margin-bottom: 32px; }
+      .store-buttons { flex-direction: column; align-items: center; gap: 14px; }
+      .store-btn { width: 100%; max-width: 300px; justify-content: center; padding: 16px 24px; border-radius: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      /* NAVBAR */
+      .nav-logo { font-size: 0.9rem; letter-spacing: 1.5px; }
+
+      /* HERO */
+      .hero { padding: 52px 20px 0; gap: 28px; }
+      .hero-content h1 { font-size: 1.95rem; letter-spacing: -0.5px; }
+      .hero-content p { font-size: 0.93rem; max-width: 100%; }
+      .btn-primary { padding: 14px 26px; font-size: 0.92rem; width: 100%; justify-content: center; }
+      .hero-phone img { width: 260px; }
+
+      /* FEATURES */
+      .features { padding: 64px 20px; }
+      .features h2 { font-size: 1.75rem; }
+      .feature-card { padding: 24px 20px; border-radius: 16px; }
+
+      /* PENNY */
+      .penny-section { padding: 64px 20px; }
+      .penny-content h2 { font-size: 1.75rem; }
+      .penny-list li { padding: 12px 14px; font-size: 0.9rem; border-radius: 12px; }
+      .penny-robot::before { width: 240px; height: 240px; }
+      .penny-robot img { width: 210px; }
+
+      /* HOW IT WORKS */
+      .how-it-works { padding: 64px 20px; gap: 36px; }
+      .hiw-title h2 { font-size: 1.75rem; }
+      .app-mockup-img { width: 230px; }
+      .step-icon { width: 42px; height: 42px; font-size: 0.9rem; }
+      .step-content h4 { font-size: 0.98rem; }
+      .step-content p { font-size: 0.88rem; }
+
+      /* PRICING */
+      .pricing { padding: 64px 20px; }
+      .pricing h2 { font-size: 1.75rem; }
+      .pricing-card { max-width: 100%; padding: 30px 22px; border-radius: 18px; }
+      .price { font-size: 1.7rem; }
+      .btn-dark { padding: 13px 24px; }
+
+      /* REVIEWS */
+      .reviews { padding: 64px 20px; }
+      .reviews h2 { font-size: 1.75rem; }
+      .reviews-track-wrapper { margin: 0 -20px; padding: 0 20px 14px; }
+      .review-card { width: 260px; padding: 22px 18px; border-radius: 16px; }
+      .reviewer span { font-size: 0.92rem; }
+      .review-card p { font-size: 0.88rem; }
+
+      /* DOWNLOAD */
+      .download-cta { padding: 64px 20px; }
+      .download-cta h2 { font-size: 1.75rem; }
+      .store-btn { border-radius: 14px; padding: 14px 20px; }
+      .store-btn i { font-size: 1.5rem; }
+      .store-btn strong { font-size: 1rem; }
+
+      /* SECTION BADGE */
+      .section-badge { font-size: 0.78rem; padding: 7px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">PROFIT<span>TRACKER</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <button class="btn-login">Login</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#" class="btn-login-mobile">Login</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <h1>Track Your Profits,<br/>Grow Your Business</h1>
+      <p>Easily monitor your sales, expenses, and profits all in one place, giving you a clear and organized view of your business performance at any time.</p>
+      <a href="#" class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-phone">
+      <img src="phone-hero.png" alt="ProfitTracker App" />
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-badge"><i class="fas fa-star"></i> Features Section</div>
+    <h2>Powerful Features to Manage<br/>Your Finances</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-percent"></i></div>
+        <h3>Add Sales</h3>
+        <p>Quickly input and track all your sales transactions in just a few taps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Compute Profit</h3>
+        <p>Instantly calculate your profits without manual computation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shopping-bag"></i></div>
+        <h3>Debt Tracker</h3>
+        <p>Monitor who owes you and what you owe to stay financially organized.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+        <h3>Calculator</h3>
+        <p>Perform quick calculations anytime without leaving the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENNY -->
+  <section class="penny-section">
+    <div class="penny-content">
+      <h2>Meet <span class="blue">Penny</span>, Your Smart<br/>Finance Assistant</h2>
+      <p>Ask Penny anything about your sales, expenses, or profits and get instant, helpful answers to guide your business decisions.</p>
+      <ul class="penny-list">
+        <li><i class="fas fa-comment-dots"></i> Get quick responses anytime you need help with your finances.</li>
+        <li><i class="fas fa-chart-bar"></i> Understand your profits and expenses easily to make better decisions.</li>
+        <li><i class="fas fa-check-circle"></i> Your assistant is available 24/7 to support you whenever you need it.</li>
+      </ul>
+      <a href="#" class="btn-primary">Chat with Penny <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="penny-robot">
+      <img src="phone-robot.png" alt="Penny AI Assistant" />
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="hiw-title">
+      <div class="section-badge"><i class="fas fa-star"></i> How It Works</div>
+      <h2>How Profit Tracker Works?</h2>
+    </div>
+    <div class="hiw-body">
+      <div class="hiw-left">
+        <img src="app-mockup.png" alt="ProfitTracker App UI" class="app-mockup-img" />
+      </div>
+      <div class="hiw-right">
+        <div class="steps">
+          <div class="step"><div class="step-icon"><i class="fas fa-chart-line"></i></div><div class="step-content"><h4>Add Your Sales</h4><p>Enter your sales quickly so you can start tracking your income immediately.</p></div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="step-icon"><i class="fas fa-table"></i></div><div class="step-content"><h4>Track Expenses</h4><p>Record all your expenses to see exactly where your money is going.</p></div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="step-icon"><i class="fas fa-coins"></i></div><div class="step-content"><h4>Compute Profits</h4><p>Automatically calculate your profits without any manual work.</p></div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="step-icon"><i class="fas fa-calendar-check"></i></div><div class="step-content"><h4>Check Reports</h4><p>Check reports to understand your business performance and make smarter decisions.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="pricing-glow"></div>
+    <div class="section-badge"><i class="fas fa-star"></i> Pricing Plan</div>
+    <h2>Plans for Every Business</h2>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Monthly Pro</h3>
+        <p>Perfect for getting started with flexible, month-to-month access to all features.</p>
+        <div class="price">₱149 <span>Per month</span></div>
+        <button class="btn-dark">Explore Plan</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Yearly Pro</h3>
+        <p>Best for long-term use with more savings and uninterrupted access to all features.</p>
+        <div class="price">₱999 <span>Per year</span></div>
+        <button class="btn-dark">Explore Plan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="section-badge"><i class="fas fa-star"></i> Reviews</div>
+    <h2>Hear from users tracking profits<br/>with ease.</h2>
+    <div class="reviews-track-wrapper">
+      <div class="reviews-track">
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av1"></div><span>Maria Reyes</span></div>
+          <p>No need to manually compute my profits. It saves a lot of time, especially when I'm busy managing everything every day.</p>
+          <div class="stars">★★☆☆☆</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av2"></div><span>Janelle Santos</span></div>
+          <p>This app made tracking my sales and expenses so much easier. Everything is organized, and I can see my profits clearly without getting confused.</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av3"></div><span>Kevin Dela Cruz</span></div>
+          <p>The reports feature really helped me understand my business better. I can now see where my money is going and make smarter decisions.</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av4"></div><span>Ana Lim</span></div>
+          <p>Super easy to use and very intuitive. Penny the AI assistant is incredibly helpful for quick finance questions!</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+        <!-- Duplicated for seamless loop -->
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av1"></div><span>Maria Reyes</span></div>
+          <p>No need to manually compute my profits. It saves a lot of time, especially when I'm busy managing everything every day.</p>
+          <div class="stars">★★☆☆☆</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av2"></div><span>Janelle Santos</span></div>
+          <p>This app made tracking my sales and expenses so much easier. Everything is organized, and I can see my profits clearly without getting confused.</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av3"></div><span>Kevin Dela Cruz</span></div>
+          <p>The reports feature really helped me understand my business better. I can now see where my money is going and make smarter decisions.</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer"><div class="avatar av4"></div><span>Ana Lim</span></div>
+          <p>Super easy to use and very intuitive. Penny the AI assistant is incredibly helpful for quick finance questions!</p>
+          <div class="stars blue-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <section class="download-cta">
+    <div class="section-badge"><i class="fas fa-star"></i> Download Now</div>
+    <h2>Your Business, Smarter and Simpler</h2>
+    <p>Everything you need to track your profits is just one download away.</p>
+    <div class="store-buttons">
+      <a href="#" class="store-btn dark">
+        <i class="fab fa-apple"></i>
+        <div><small>DOWNLOAD ON</small><strong>App Store</strong></div>
+      </a>
+      <a href="#" class="store-btn blue-btn">
+        <i class="fab fa-google-play"></i>
+        <div><small>GET IT ON</small><strong>Google Play</strong></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 ProfitTracker. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  </script>
+</body>
+</html>
